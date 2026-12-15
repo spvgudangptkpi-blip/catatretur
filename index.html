@@ -81,7 +81,7 @@ input[type=date].in::-webkit-calendar-picker-indicator{filter:invert(.7)}
 .btn.out{background:none;border:1.5px solid var(--or);color:var(--or);box-shadow:none}
 .btn.ghost{background:none;color:var(--or);box-shadow:none;padding:0 12px}
 .btn.sm{height:40px;font-size:13px;border-radius:12px;padding:0 14px}
-.dock .btn:not(.ghost){flex:1}
+.dock .btn:not(.ghost){flex:1;padding:0 10px;font-size:14px;white-space:nowrap}
 .search{position:relative;margin-bottom:10px}
 .search .in{height:54px;border-radius:16px;padding-right:48px;background:var(--card)}
 .search svg{position:absolute;right:16px;top:17px;width:20px;height:20px;color:var(--mute)}
@@ -157,7 +157,7 @@ button.tag:hover{border-color:var(--or)}
   .c-n .dd{min-width:460px}
   .add{height:46px}
   .dock .wrap{justify-content:flex-end}
-  .dock .btn:not(.ghost){flex:none;width:260px}
+  .dock .btn:not(.ghost){flex:none;width:240px;font-size:16px}
   .lbar{display:flex;gap:14px;align-items:center;margin-bottom:6px}
   .lbar .search{flex:0 0 420px;margin:0}
   .lbar .chips{margin:0;padding:0}
@@ -269,7 +269,7 @@ button.tag:hover{border-color:var(--or)}
 </div>
 </div>
 
-<div class="dock" id="dock"><div class="wrap"><button class="btn ghost" id="reset" type="button">Reset</button><button class="btn" id="save" type="button" disabled>Simpan</button></div></div>
+<div class="dock" id="dock"><div class="wrap"><button class="btn ghost" id="reset" type="button">Reset</button><button class="btn out" id="savep" type="button" disabled>Simpan &amp; Cetak</button><button class="btn" id="save" type="button" disabled>Simpan</button></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="print"></div>
 
@@ -442,11 +442,11 @@ function problems(){
   });
   return p;
 }
-function check(){$("save").disabled=busy||!D||problems().length>0;}
-async function save(){
+function check(){$("save").disabled=$("savep").disabled=busy||!D||problems().length>0;}
+async function save(andPrint){
   const p=problems();
   if(p.length){p.forEach(x=>{const el=x[0].indexOf(":")>0?$("items").querySelector('.item[data-i="'+x[0].split(":")[0]+'"] [data-k="'+x[0].split(":")[1]+'"]'):$(x[0]);if(el)el.classList.add("bad");});toast(p[0][1],"err");return;}
-  busy=true;check();$("save").textContent="Menyimpan…";
+  busy=true;check();(andPrint?$("savep"):$("save")).textContent="Menyimpan…";
   const h={tgl:$("tgl").value,form:$("form").value.trim(),nrb:$("nrb").value.trim(),cust:$("cust").value.trim()};
   const ls=lines.map(l=>({n:l.n,a:l.a,q:l.q,s:l.s,k:l.k,g:l.g}));
   try{
@@ -456,10 +456,11 @@ async function save(){
     $("dmsg").textContent="Form "+r.form+" ("+r.lines+" barang) sudah masuk ke List All dan List Detail.";
     $("fform").style.display="none";$("fdone").style.display="";$("dock").style.display="none";
     LIST=null;window.scrollTo({top:0,behavior:"smooth"});
+    if(andPrint)setTimeout(()=>printBast(lastSaved),150);
   }catch(e){toast(e.message,"err");}
-  finally{busy=false;$("save").textContent="Simpan";check();}
+  finally{busy=false;$("save").textContent="Simpan";$("savep").textContent="Simpan & Cetak";check();}
 }
-$("save").onclick=save;
+$("save").onclick=()=>save(false);$("savep").onclick=()=>save(true);
 $("reset").onclick=()=>{if(confirmReset())resetForm();};
 function confirmReset(){const dirty=$("form").value||$("cust").value||lines.some(l=>l.n||l.q);if(!dirty)return true;
   if($("reset").dataset.armed){delete $("reset").dataset.armed;$("reset").textContent="Reset";return true;}
