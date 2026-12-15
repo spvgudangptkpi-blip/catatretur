@@ -185,37 +185,7 @@ button.tag:hover{border-color:var(--or)}
   .dtf{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--dim);font-size:12px}
 }
 @media (max-width:420px){.grid{grid-template-columns:1fr}.item .grid{grid-template-columns:1fr 1fr}.brand h1{font-size:21px}}
-/* ---------- BAST print: A5 landscape, mirrors the Template tab ---------- */
-@media print{
-  @page{size:A5 landscape;margin:0}
-  :root{color-scheme:light!important;background:#fff!important}
-  html,body{background:#fff!important;color:#000;padding:0!important;margin:0!important;width:210mm;height:148mm;overflow:hidden}
-  body>*:not(#print){display:none!important}
-  #print{display:block;box-sizing:border-box;width:210mm;height:148mm;padding:6mm 7mm;background:#fff;font:7.6pt/1.2 Archivo,Arial,Helvetica,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .bx{border:1px solid #000;padding:0 0 1.5mm;break-inside:avoid;height:100%;box-sizing:border-box;display:flex;flex-direction:column}
-  .tw{flex:1;display:flex;min-height:0;margin:0 2mm}
-  .tw table.pt{height:100%;margin:0;width:100%}
-  .phd{display:flex;justify-content:space-between;align-items:flex-start;padding:1.5mm 2mm 1mm}
-  .phd img{height:11mm;width:auto}
-  .pco{text-align:right;font-weight:700;font-size:8.6pt;line-height:1.35}
-  .pco .r{color:#E00000}.pco .b{color:#1F497D}
-  .ptl{background:#1F497D;color:#fff;text-align:center;font-weight:700;font-style:italic;font-size:10.5pt;line-height:1.2;padding:1mm 0}
-  .pf{display:grid;grid-template-columns:31mm 75mm;row-gap:.4mm;margin:2mm 2mm 0}
-  .pf b{font-size:8.2pt;white-space:nowrap}
-  .pf span{border-bottom:.6px solid #000;font-size:8.2pt;padding-left:1mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pnote{margin:1.8mm 2mm .5mm;font-size:8pt}
-  table.pt{width:calc(100% - 4mm);margin:0 2mm;border-collapse:collapse;table-layout:fixed}
-  table.pt th,table.pt td{border:.6px solid #000;padding:0 1mm;height:3.45mm;vertical-align:middle;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  table.pt th{font-weight:700;font-style:italic;text-align:center;font-size:7.8pt}
-  table.pt td{text-align:center}
-  table.pt td.l{text-align:left;white-space:normal;font-size:7.2pt;line-height:1.1}
-  table.pt th{text-overflow:clip}
-  table.pt td.n,table.pt td.k{font-weight:700}
-  .psig{display:grid;grid-template-columns:repeat(2,58mm);justify-content:space-evenly;text-align:center;margin-top:2mm;font-size:8pt}
-  .psig b{display:block}
-  .psig .sp{height:9mm}
-  .psig u{display:block}
-}
+@media print{body{display:none}}
 </style>
 </head>
 <body>
@@ -223,7 +193,7 @@ button.tag:hover{border-color:var(--or)}
 <header>
   <div class="brand">
     <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#FF6B47"/><path d="M14 15h15a7 7 0 0 1 0 14H17" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><path d="M21 23l-5 6 5 6" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><h1>Catat<span>Retur</span> <small style="font-size:10px;font-weight:500;color:var(--dim);letter-spacing:0">v1.5</small></h1><div id="who"></div><button id="so" class="lnk" type="button" style="display:none">Keluar</button></div>
+    <div><h1>Catat<span>Retur</span> <small style="font-size:10px;font-weight:500;color:var(--dim);letter-spacing:0">v1.6</small></h1><div id="who"></div><button id="so" class="lnk" type="button" style="display:none">Keluar</button></div>
   </div>
   <button id="rf" class="icb" type="button" aria-label="Muat ulang data" title="Muat ulang data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
 </header>
@@ -280,7 +250,35 @@ button.tag:hover{border-color:var(--or)}
 
 <div class="dock" id="dock"><div class="wrap"><button class="btn ghost" id="reset" type="button">Reset</button><button class="btn out" id="savep" type="button" disabled>Simpan &amp; Cetak</button><button class="btn" id="save" type="button" disabled>Simpan</button></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="print"></div>
+<script type="text/plain" id="pcss">
+@page{size:A5 landscape;margin:0}
+:root{color-scheme:light!important;background:#fff!important}
+html,body{background:#fff!important;color:#000;padding:0!important;margin:0!important;width:210mm;height:148mm;overflow:hidden}
+.pg{display:block;box-sizing:border-box;width:210mm;height:148mm;padding:6mm 7mm;background:#fff;font:7.6pt/1.2 Archivo,Arial,Helvetica,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bx{border:1px solid #000;padding:0 0 1.5mm;break-inside:avoid;height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.tw{flex:1;display:flex;min-height:0;margin:0 2mm}
+.tw table.pt{height:100%;margin:0;width:100%}
+.phd{display:flex;justify-content:space-between;align-items:flex-start;padding:1.5mm 2mm 1mm}
+.phd img{height:11mm;width:auto}
+.pco{text-align:right;font-weight:700;font-size:8.6pt;line-height:1.35}
+.pco .r{color:#E00000}.pco .b{color:#1F497D}
+.ptl{background:#1F497D;color:#fff;text-align:center;font-weight:700;font-style:italic;font-size:10.5pt;line-height:1.2;padding:1mm 0}
+.pf{display:grid;grid-template-columns:31mm 75mm;row-gap:.4mm;margin:2mm 2mm 0}
+.pf b{font-size:8.2pt;white-space:nowrap}
+.pf span{border-bottom:.6px solid #000;font-size:8.2pt;padding-left:1mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnote{margin:1.8mm 2mm .5mm;font-size:8pt}
+table.pt{width:calc(100% - 4mm);margin:0 2mm;border-collapse:collapse;table-layout:fixed}
+table.pt th,table.pt td{border:.6px solid #000;padding:0 1mm;height:3.45mm;vertical-align:middle;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+table.pt th{font-weight:700;font-style:italic;text-align:center;font-size:7.8pt}
+table.pt td{text-align:center}
+table.pt td.l{text-align:left;white-space:normal;font-size:7.2pt;line-height:1.1}
+table.pt th{text-overflow:clip}
+table.pt td.n,table.pt td.k{font-weight:700}
+.psig{display:grid;grid-template-columns:repeat(2,58mm);justify-content:space-evenly;text-align:center;margin-top:2mm;font-size:8pt}
+.psig b{display:block}
+.psig .sp{height:9mm}
+.psig u{display:block}
+</script>
 <link rel="preload" as="image" href="logo-kpi.png">
 
 <script>
@@ -546,16 +544,27 @@ function printBast(r){
   const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(r.tgl||""),EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const tgl=m?m[3]+" "+EN[+m[2]-1]+" "+m[1].slice(2):esc(r.tgl);
   const col=["5%","31%","11%","13%","5%","6%","13%","16%"];
-  $("print").innerHTML='<div class="bx"><div class="phd"><img src="logo-kpi.png" alt="PT. Kelola Pangan Indonesia"><div class="pco"><span class="r">PT.KELOLA</span> <span class="b">PANGAN INDONESIA</span><br><span class="r">FROZEN FOOD</span><br><span class="b">TRADING</span></div></div>'+
+  const inner='<div class="bx"><div class="phd"><img src="logo-kpi.png" alt="PT. Kelola Pangan Indonesia"><div class="pco"><span class="r">PT.KELOLA</span> <span class="b">PANGAN INDONESIA</span><br><span class="r">FROZEN FOOD</span><br><span class="b">TRADING</span></div></div>'+
     '<div class="ptl">BERITA ACARA SERAH TERIMA (BAST)<br>BARANG RETUR DARI CUSTOMER</div>'+
     '<div class="pf"><b>TGL FORM RETUR</b><span>'+tgl+'</span><b>NO FORM RETUR</b><span>'+esc(r.form)+'</span><b>CUSTOMER</b><span>'+esc(r.cust)+'</span><b>NO NRB</b><span>'+esc(r.nrb)+'</span></div>'+
     '<div class="pnote">BERIKUT DATA BERDASARKAN FORM RETUR YANG MASUK</div>'+
     '<div class="tw"><table class="pt"><colgroup>'+col.map(w=>'<col style="width:'+w+'">').join("")+'</colgroup><thead><tr><th>No.</th><th>Nama Barang</th><th>Kode Barang</th><th>Alasan Retur</th><th>Qty</th><th>Size</th><th>Keterangan</th><th>GUDANG</th></tr></thead><tbody>'+
     its.map((i,n)=>'<tr><td class="n">'+(n+1)+'</td>'+(i?'<td class="l">'+esc(i.n)+'</td><td>'+esc(i.c)+'</td><td>'+esc(i.a)+'</td><td>'+esc(i.q)+'</td><td>'+esc(i.s)+'</td><td class="k">'+esc(i.k)+'</td><td>'+esc(i.g)+'</td>':'<td></td><td></td><td></td><td></td><td></td><td></td><td></td>')+'</tr>').join("")+
     '</tbody></table></div><div class="psig"><div><b>Warehouse Quality Control</b><div class="sp"></div><u>'+esc(SIGN.qc)+'</u></div><div><b>Warehouse Leader</b><div class="sp"></div><u>'+esc(SIGN.lead)+'</u></div></div></div>';
-  const go=()=>{const t=document.title;document.title="BAST Retur "+r.form;window.print();setTimeout(()=>document.title=t,500);};
-  const img=$("print").querySelector("img");
-  if(img&&!img.complete){let done=false;const f=()=>{if(!done){done=true;go();}};img.onload=img.onerror=f;setTimeout(f,2500);}else go();
+  const doc='<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><base href="'+esc(location.href.replace(/[#?].*$/,""))+'"><title>BAST Retur '+esc(r.form)+'</title>'+
+    '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">'+
+    '<style>'+$("pcss").textContent+'\nhtml{background:#fff}</style></head><body><div class="pg">'+inner+'</div></body></html>';
+  const old=document.getElementById("pframe");if(old)old.remove();
+  const f=document.createElement("iframe");f.id="pframe";f.setAttribute("aria-hidden","true");
+  f.style.cssText="position:fixed;right:0;bottom:0;width:210mm;height:148mm;border:0;opacity:0;pointer-events:none;z-index:-1";
+  document.body.appendChild(f);
+  const w=f.contentWindow,d=w.document;d.open();d.write(doc);d.close();
+  let done=false;
+  const go=()=>{if(done)return;done=true;try{w.focus();w.print();}catch(e){toast("Gagal membuka jendela cetak.","err");}};
+  const ready=()=>{const img=d.querySelector("img");const p1=img&&!img.complete?new Promise(r=>{img.onload=img.onerror=r;}):Promise.resolve();
+    const p2=d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve();Promise.all([p1,p2]).then(()=>setTimeout(go,50));};
+  if(d.readyState==="complete")ready();else f.onload=ready;
+  setTimeout(go,3000);
 }
 
 // ---------- views ----------
