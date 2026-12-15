@@ -134,7 +134,7 @@ button.tag:hover{border-color:var(--or)}
 .skel{height:84px;border-radius:20px;background:linear-gradient(90deg,var(--card) 0,#1f1f23 50%,var(--card) 100%);background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:12px}
 @keyframes sk{to{background-position:-200% 0}}
 #print{display:none}
-.c-ks,.ihead{display:none}
+.ihead,.item label.c-ks{display:none}
 .tblw{display:none}
 @media (min-width:960px){
   .wrap{max-width:1320px;padding:0 28px}
@@ -149,7 +149,7 @@ button.tag:hover{border-color:var(--or)}
   .item{display:grid;grid-template-columns:var(--cols);gap:10px;align-items:center;padding:8px 12px;margin-bottom:8px;border-radius:14px}
   .item .ih,.item .grid{display:contents}
   .item label.f>span,.item .c-kp{display:none}
-  .item .c-ks{display:block}
+  .item label.c-ks{display:block}
   .item .in{height:44px;border-radius:11px;font-size:14px;padding:0 12px}
   .item select.in{padding-right:32px;background-position:right 8px center}
   .c-num{grid-column:1;grid-row:1}.c-n{grid-column:2;grid-row:1}.c-kode{grid-column:3;grid-row:1;justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
