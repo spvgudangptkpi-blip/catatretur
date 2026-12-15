@@ -16,7 +16,8 @@ Live app: https://spvgudangptkpi-blip.github.io/catatretur/
   Checklist Syifa (writes to the sheet), or print the BAST in the Template layout.
 
 ## Setup (one time)
-1. In the sheet, add a tab `Users`: `Email` in A1, then one allowed Google account per row. The script owner is always allowed.
+1. Access: `ALLOW_ANYONE = true` in Code.gs lets anyone who signs in with Google use the app (their email is recorded with each form).
+   To limit it, set it to `false` and add a tab `Users`: `Email` in A1, then one allowed Google account per row. The script owner is always allowed.
 2. Extensions > Apps Script. Replace the contents of `Code.gs` with this repo's `Code.gs`. Save.
 3. Project Settings (gear) > Script properties > Add `OAUTH_CLIENT_ID` =
    `504185838603-hnatj6j8iaqldfai0uv8p1l3jgrs5v6l.apps.googleusercontent.com` (the same Google sign-in client as StokPas;

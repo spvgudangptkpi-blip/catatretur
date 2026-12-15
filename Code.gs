@@ -21,6 +21,9 @@ const KET_DEFAULT = ['BAD STOCK', 'GOOD STOCK', 'SALAH ORDER'];
 const GUDANG_DEFAULT = ['CS 1', 'CS 2', 'CT 2', 'CHILLER', 'DRIED', 'CLAIM', 'PROSES', 'CT 3', 'TRANSIT', 'BARANG RUSAK',
   'BNA - YPT', 'CT IV', 'CT V', 'LSM - CLAIM', 'Gudang Retur Marketing'];
 const MAX_LINES = 50;
+// true: anyone who signs in with a Google account can use the app (their email is still recorded).
+// false: only emails in the Users tab (and the script owner).
+const ALLOW_ANYONE = true;
 
 function doGet() {
   return HtmlService.createHtmlOutput('<p style="font:16px sans-serif;padding:20px">CatatRetur runs at https://spvgudangptkpi-blip.github.io/catatretur/</p>')
@@ -238,6 +241,7 @@ function verifyToken_(tok) {
 function isAllowed_(email) {
   email = String(email || '').toLowerCase();
   if (!email) return false;
+  if (ALLOW_ANYONE) return true;
   if (email === String(Session.getEffectiveUser().getEmail()).toLowerCase()) return true;
   const cache = CacheService.getScriptCache();
   let list = cache.get('users');
